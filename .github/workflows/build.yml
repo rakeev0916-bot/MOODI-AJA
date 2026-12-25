@@ -24,12 +24,12 @@ jobs:
           ls -lh
           unzip -t MOODI-AJAW-GitHub-Ready.zip
           unzip -q MOODI-AJAW-GitHub-Ready.zip
-          find . -type f \\( -name settings.gradle -o -name settings.gradle.kts \\)
+          find . -type f -name settings.gradle -o -type f -name settings.gradle.kts
 
       - name: Find Android project
         id: project
         run: |
-          PROJECT_FILE=$(find . -type f \\( -name settings.gradle -o -name settings.gradle.kts \\) -print -quit)
+          PROJECT_FILE=$(find . -type f -name settings.gradle -o -type f -name settings.gradle.kts | head -n 1)
           if [ -z "$PROJECT_FILE" ]; then
             echo "Could not find settings.gradle or settings.gradle.kts"
             exit 1
