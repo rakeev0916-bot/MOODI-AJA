@@ -30,6 +30,20 @@ jobs:
         run: |
           base64 -d patch_project.py.gz.b64 | gzip -dc > /tmp/patch_project.py
           python /tmp/patch_project.py
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          for info in Path('.').glob('**/app/src/main/res/xml/ajaw_widget_info.xml'):
+              s = info.read_text()
+              s = re.sub(r'android:description="[^"]*"', 'android:description="@string/ajaw_widget_description"', s)
+              info.write_text(s)
+              strings = info.parents[1] / 'values' / 'strings.xml'
+              content = strings.read_text() if strings.exists() else '<resources>\\n</resources>\\n'
+              if 'ajaw_widget_description' not in content:
+                  content = content.replace('</resources>', '    <string name="ajaw_widget_description">Ajaw screen-time companion</string>\\n</resources>')
+              strings.parent.mkdir(parents=True, exist_ok=True)
+              strings.write_text(content)
+          PY
 
       - name: Find Android project
         id: project
