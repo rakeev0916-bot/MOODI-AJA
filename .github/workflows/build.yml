@@ -26,6 +26,11 @@ jobs:
           unzip -q MOODI-AJAW-GitHub-Ready.zip
           find . -type f -name settings.gradle -o -type f -name settings.gradle.kts
 
+      - name: Apply MOODI Ajaw updates
+        run: |
+          base64 -d patch_project.py.gz.b64 | gzip -dc > /tmp/patch_project.py
+          python /tmp/patch_project.py
+
       - name: Find Android project
         id: project
         run: |
